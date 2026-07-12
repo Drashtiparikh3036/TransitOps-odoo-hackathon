@@ -1,0 +1,79 @@
+export const PERMISSIONS = {
+  // Vehicle
+  VEHICLE_VIEW: 'vehicle:view',
+  VEHICLE_CREATE: 'vehicle:create',
+  VEHICLE_EDIT: 'vehicle:edit',
+  VEHICLE_DELETE: 'vehicle:delete',
+  // Driver
+  DRIVER_VIEW: 'driver:view',
+  DRIVER_CREATE: 'driver:create',
+  DRIVER_EDIT: 'driver:edit',
+  DRIVER_DELETE: 'driver:delete',
+  // Trip
+  TRIP_VIEW: 'trip:view',
+  TRIP_CREATE: 'trip:create',
+  TRIP_EDIT: 'trip:edit',
+  TRIP_DELETE: 'trip:delete',
+  // Fuel
+  FUEL_VIEW: 'fuel:view',
+  FUEL_CREATE: 'fuel:create',
+  FUEL_EDIT: 'fuel:edit',
+  // Expense
+  EXPENSE_VIEW: 'expense:view',
+  EXPENSE_CREATE: 'expense:create',
+  EXPENSE_EDIT: 'expense:edit',
+  EXPENSE_DELETE: 'expense:delete',
+  // Maintenance
+  MAINTENANCE_VIEW: 'maintenance:view',
+  MAINTENANCE_CREATE: 'maintenance:create',
+  MAINTENANCE_EDIT: 'maintenance:edit',
+  // Reports
+  REPORT_VIEW: 'report:view',
+  REPORT_EXPORT: 'report:export',
+  // Settings
+  SETTINGS_VIEW: 'settings:view',
+  SETTINGS_EDIT: 'settings:edit',
+  USER_MANAGE: 'user:manage',
+  ROLE_MANAGE: 'role:manage',
+};
+
+export const ROLES = {
+  SUPER_ADMIN: 'super_admin',
+  ADMIN: 'admin',
+  MANAGER: 'manager',
+  DISPATCHER: 'dispatcher',
+  DRIVER: 'driver',
+  VIEWER: 'viewer',
+};
+
+export const ROLE_PERMISSIONS = {
+  [ROLES.SUPER_ADMIN]: Object.values(PERMISSIONS),
+  [ROLES.ADMIN]: Object.values(PERMISSIONS),
+  [ROLES.MANAGER]: [
+    PERMISSIONS.VEHICLE_VIEW, PERMISSIONS.VEHICLE_CREATE, PERMISSIONS.VEHICLE_EDIT,
+    PERMISSIONS.DRIVER_VIEW, PERMISSIONS.DRIVER_CREATE, PERMISSIONS.DRIVER_EDIT,
+    PERMISSIONS.TRIP_VIEW, PERMISSIONS.TRIP_CREATE, PERMISSIONS.TRIP_EDIT,
+    PERMISSIONS.FUEL_VIEW, PERMISSIONS.FUEL_CREATE,
+    PERMISSIONS.EXPENSE_VIEW, PERMISSIONS.EXPENSE_CREATE,
+    PERMISSIONS.MAINTENANCE_VIEW, PERMISSIONS.MAINTENANCE_CREATE,
+    PERMISSIONS.REPORT_VIEW, PERMISSIONS.REPORT_EXPORT,
+    PERMISSIONS.SETTINGS_VIEW,
+  ],
+  [ROLES.DISPATCHER]: [
+    PERMISSIONS.VEHICLE_VIEW,
+    PERMISSIONS.DRIVER_VIEW,
+    PERMISSIONS.TRIP_VIEW, PERMISSIONS.TRIP_CREATE, PERMISSIONS.TRIP_EDIT,
+    PERMISSIONS.FUEL_VIEW,
+    PERMISSIONS.REPORT_VIEW,
+  ],
+  [ROLES.DRIVER]: [
+    PERMISSIONS.TRIP_VIEW,
+    PERMISSIONS.FUEL_VIEW, PERMISSIONS.FUEL_CREATE,
+  ],
+  [ROLES.VIEWER]: [
+    PERMISSIONS.VEHICLE_VIEW,
+    PERMISSIONS.DRIVER_VIEW,
+    PERMISSIONS.TRIP_VIEW,
+    PERMISSIONS.REPORT_VIEW,
+  ],
+};
